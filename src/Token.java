@@ -1,28 +1,10 @@
 public class Token {
-    private String color;
+    private final String name;
 
-    public Token() {
+    public Token(String name) { this.name = name; }
 
-    }
-
-    public void setName(String name){
-
-    }
-
-    public String getName(){
-        return "";
-    }
-
-    public void setTurn(int num){
-
-    }
-
-    public String getTurn(){
-        return "";
-    }
+    public String getName() { return name; }
 
     @Override
-    public String toString(){
-        return "";
-    }
+    public String toString() { return ""; } // needs to return ASCII art
 }

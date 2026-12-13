@@ -2,7 +2,7 @@ import java.util.Scanner;
 public class ConnectFourDriver {
     Board board;
     public static void main(String[] args) {
-     //Maiin loop goes here
+     //Main loop goes here
         System.out.println("testing");
     }
 
