@@ -1,5 +1,5 @@
 public class HumanPlayer implements Player {
-    public Player() {
+    public HumanPlayer() {
 
     }
 
