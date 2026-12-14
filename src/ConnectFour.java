@@ -1,8 +1,6 @@
 public class ConnectFour {
+    Board board;
     public void undo() {
-
-    }
-    public void redo() {
 
     }
 
@@ -10,11 +8,7 @@ public class ConnectFour {
 
     }
 
-    public void validDrop(int column) {
-
-    }
-
-    public boolean gameOver(){
-        return true;
+    public boolean gameOver() {
+        return false;
     }
 }

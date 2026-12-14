@@ -18,10 +18,6 @@ public class ComputerPlayer implements Player {
         return null;
     }
 
-    public String getName(){
-        return "";
-    }
-
     @Override
     public void playTurn() {
 
