@@ -1,18 +1,22 @@
 import java.util.*;
 
+/**
+ * Simulates a ConnectFour board, allowing tokens to be inserted and removed from the top and checking for status of columns.
+ */
 public class Board {
     private List<Stack<Token>> board;
 
     public Board() {
-        board = new ArrayList<>();
-        for (int i = 0; i < 7; i++) {
-            board.add(new Stack<Token>());
-        }
+        clear();
     }
 
     // TODO: ??? priya wat dis do
     public String getEmptyCol() { return ""; }
 
+    /**
+     * Returns {@code true} if the board is completely filled.
+     * @return {@code true} if the board is completely filled, {@code false} otherwise
+     */
     public boolean isFull() {
         for (int i = 0; i < board.size(); i++) {
             if (!isColumnFull(i)) return false;
@@ -20,38 +24,55 @@ public class Board {
         return true;
     }
 
-    public boolean push(int col, Token token) { return false; }
+    // TODO: push method, check if column is full
+    public boolean push(int col, String name) { return false; }
 
+    // TODO: pop method, check if column is empty
     public Token pop(int col){
         //
         return null;
     }
-    public Token getToken(int row, int col){
-        //
-        return null;
-    }
-    public int getHeight(int col){
-        //
-        return col;
-    }
 
+    /**
+     * Returns Token from the specified row and column.
+     * @param row the row of target token
+     * @param col the column of target token
+     * @return the token at the specified row and column
+     */
+    public Token getToken(int row, int col){ return board.get(col).elementAt(row); }
+
+    /**
+     * Returns {@code true} if the specified column is full.
+     * @param col the column being checked
+     * @return {@code true} if the specified column is full, {@code false} otherwise
+     */
     public boolean isColumnFull(int col) { return board.get(col).size() == 6; }
 
-    public void clear(){ }
+    /**
+     * Initializes or clears the board.
+     */
+    public void clear(){
+        board = new ArrayList<>();
+        for (int i = 0; i < 7; i++) {
+            board.add(new Stack<Token>());
+        }
+    }
 
+    /**
+     * Returns a string representation of the board in its current state.
+     * @return a string representation of the board
+     */
     @Override
     public String toString(){
-        String result = "";
+        StringBuilder result = new StringBuilder();
 
         for (int i = 0; i < board.getFirst().size(); i++) {
-            for (int j = 0; j < board.size(); j++) {
-                Iterator<Token> iterator = board.get(i).iterator();
-                for (int k = 0; k < i; k++) { iterator.next(); }
-                result += iterator.next() + " ";
+            for (Stack<Token> tokens : board) {
+                result.append(tokens.elementAt(i)).append(" ");
             }
-            result += "\n";
+            result.append("\n");
         }
 
-        return result;
+        return result.toString();
     }
 }

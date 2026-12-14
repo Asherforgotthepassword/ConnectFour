@@ -13,4 +13,8 @@ public class ConnectFour {
     public void validDrop(int column) {
 
     }
+
+    public boolean gameOver(){
+        return true;
+    }
 }
