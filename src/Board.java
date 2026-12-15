@@ -8,8 +8,7 @@ public class Board {
 
     public Board() { clear(); }
 
-    // TODO: ??? priya wat dis do
-    public String getEmptyCol() { return ""; }
+
 
     /**
      * Returns {@code true} if the board is completely filled.
@@ -79,6 +78,33 @@ public class Board {
             for (Stack<Token> tokens : board) { result.append(tokens.elementAt(i)).append(" "); }
             result.append("\n");
         }
+        /**
+         *   ___  ___  _  _ _  _ ___ ___ _____   ___ ___  _   _ ___
+         *  / __|/ _ \| \| | \| | __/ __|_   _| | __/ _ \| | | | _ \
+         * | (__| (_) | .` | .` | _| (__  | |   | _| (_) | |_| |   /
+         *  \___|\___/|_|\_|_|\_|___\___| |_|   |_| \___/ \___/|_|_\
+         *
+         * Drop tokens into columns 1-7. First to get four in a row wins!
+         * Arie = A, Nithya = N
+         *
+         * +---+---+---+---+---+---+---+
+         * |   |   |   |   |   |   |   |
+         * +---+---+---+---+---+---+---+
+         * |   |   |   |   |   |   |   |
+         * +---+---+---+---+---+---+---+
+         * | A |   |   |   |   |   |   |
+         * +---+---+---+---+---+---+---+
+         * | A | N |   |   |   |   |   |
+         * +---+---+---+---+---+---+---+
+         * | A | N |   |   |   |   |   |
+         * +---+---+---+---+---+---+---+
+         * | A | N |   |   |   |   |   |
+         * +---+---+---+---+---+---+---+
+         *   1   2   3   4   5   6   7
+         * *****************************
+         * *** Player 1 (Arie) wins! ***
+         * *****************************
+         */
 
         return result.toString();
     }
