@@ -8,93 +8,57 @@ public class ConnectFourDriver {
     private static final Scanner sc = new Scanner(System.in);
 
     public static void main(String[] args) {
-        System.out.println("=== Connect Four ===");
+        System.out.println("  ___  ___  _  _ _  _ ___ ___ _____   ___ ___  _   _ ___ ");
+        System.out.println(" / __|/ _ \\| \\| | \\| | __/ __|_   _| | __/ _ \\| | | | _ \\");
+        System.out.println("| (__| (_) | .` | .` | _| (__  | |   | _| (_) | |_| |   /");
+        System.out.println(" \\___|\\___/|_|\\_|_|\\_|___\\___| |_|   |_| \\___/ \\___/|_|_\\");
+        System.out.println();
+        System.out.println("Drop tokens into columns 1-7. First to get four in a row wins!");
+        System.out.println("Arie = A, Nithya = N");
 
         while (true) {
-            int mode = showMenu();
-            if (mode == 0) break;
+            //Menu
+            System.out.println("\n1. Two players\n2. Play against the computer\n0. Quit");
+            System.out.print("Choose: ");
+            String option = sc.hasNextLine() ? sc.nextLine().trim() : "0"; //makes them quit if they don't type anything
 
-            ConnectFour game = setupGame(mode);
-            if (game == null) {
+            ConnectFour game;
+            //have to update HumanPlayer and PLayer Interfaces
+            if (option.equals("1")) {
+                game = new ConnectFour(new HumanPlayer("Player 1", "Arie", sc),
+                        new HumanPlayer("Player 2", "Nithya", sc));
+            } else if (option.equals("2")) {
+                game = new ConnectFour(new HumanPlayer("You", "Arie", sc),
+                        new ComputerPlayer("Nithya", "Arie", new Random()));
+            } else if (option.equals("0")) {
+                break;
+            } else {
                 System.out.println("Invalid choice.");
                 continue;
             }
-
-            boolean keepPlaying = true;
-            while (keepPlaying) {
-                boolean finished = playRound(game);
-                if (!finished) break;            // player quit back to the menu
-                keepPlaying = askPlayAgain();
-                //game.reset(); --> need to add method
+            // Play rounds until the user quits or says no to another round
+            while (playRound(game)) {
+                System.out.print("Play again? (y/n): ");
+                String answer = sc.hasNextLine() ? sc.nextLine().trim().toLowerCase() : "n";
+                if (!answer.equals("y") && !answer.equals("yes")) break;
+                //TODO IMPLEMENT METHOD
+                //game.reset();
             }
+
         }
         System.out.println("Thanks for playing!");
     }
 
-    /**
-     * Prints the menu and reads a choice.
-     * @return 1 = two players, 2 = vs computer, 0 = quit, -1 = invalid
-     */
-    public static int showMenu() {
-        System.out.println();
-        System.out.println("1. Two players");
-        System.out.println("2. Play against the computer");
-        System.out.println("0. Quit");
-        System.out.print("Choose: ");
-        if (!sc.hasNextLine()) return 0;
-        String option = sc.nextLine().trim();
-
-        switch (option) {
-            case "1": return 1;
-            case "2": return 2;
-            case "0": return 0;
-            default:  return -1;
-        }
-    }
-
-    /**
-     * Creates the players for the chosen mode.
-     * @param mode 1 = two players, 2 = vs computer
-     * @return a new game, or {@code null} for an invalid mode
-     */
-    public static ConnectFour setupGame(int mode) {
-        //TODO
-        return null;
-    }
 
     /**
      * Plays one round until someone wins, it's a draw, or a player quits.
      * @param game the game to play
-     * @return {@code true} if the round ended in a win or draw, {@code false} if a player quit
+     * @return true if the round ended in a win or draw, false if a player quit
      */
     public static boolean playRound(ConnectFour game) {
         //TODO
         return true;
     }
 
-    /**
-     * Undoes one move. Against the computer, also undoes the computer's move
-     * so it's the human's turn again.
-     */
-    private static void handleUndo(ConnectFour game) {
-        //TODO
-    }
 
-    /**
-     * Redoes one move. Against the computer, also redoes the computer's move if possible.
-     */
-    private static void handleRedo(ConnectFour game) {
-        //TODO
-    }
-
-    /**
-     * Asks whether to play another round.
-     * @return {@code true} if the user types y or yes
-     */
-    public static boolean askPlayAgain() {
-        System.out.print("Play again? (y/n): ");
-        if (!sc.hasNextLine()) return false;
-        String answer = sc.nextLine().trim().toLowerCase();
-        return answer.equals("y") || answer.equals("yes");
-    }
 }
