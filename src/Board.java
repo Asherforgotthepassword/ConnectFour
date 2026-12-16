@@ -1,7 +1,4 @@
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Stack;
+import java.util.*;
 
 /**
  * Simulates a ConnectFour board, allowing tokens to be inserted and removed from the top
@@ -15,7 +12,6 @@ public class Board implements Iterable<Stack<Token>> {
 
     private List<Stack<Token>> board;
 
-    /** Creates an empty board. */
     public Board() { clear(); }
 
     /**
@@ -78,7 +74,9 @@ public class Board implements Iterable<Stack<Token>> {
         return (row < 0 || row >= getHeight(col)) ? null : board.get(col).elementAt(row);
     }
 
-    /** Initializes or clears the board. */
+    /**
+     * Initializes or clears the board.
+     */
     public final void clear() {
         board = new ArrayList<>();
         for (int i = 0; i < COLS; i++) { board.add(new Stack<Token>()); }

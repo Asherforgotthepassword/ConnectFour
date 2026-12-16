@@ -24,7 +24,6 @@ public class ConnectFourTester {
     };
 
     public static void main(String[] args) {
-        // Board (ArrayList of Stacks)
         testDropLandsInBottomRow();
         testTokensStackInColumn();
         testFullColumnRejected();
@@ -37,10 +36,8 @@ public class ConnectFourTester {
         testToStringEmptyAndUneven();
         testIteratorVisitsAllColumns();
 
-        // Token
         testTokenNameAndToString();
 
-        // Win checking
         testHorizontalWin();
         testVerticalWin();
         testDiagonalUpRightWin();
@@ -50,16 +47,11 @@ public class ConnectFourTester {
         testMixedTokensIsNotWin();
         testWinFromMiddleOfLine();
 
-        // Undo / redo (two Stacks)
         testUndoRestoresBoard();
         testUndoSwitchesTurnBack();
         testUndoWithNoMoves();
         testUndoAfterWinReopensGame();
-        testRedoReplaysMove();
-        testRedoWithNothingToRedo();
-        testNewDropClearsRedo();
 
-        // Game
         testPlayersAlternate();
         testInvalidDropKeepsTurn();
         testFullBoardIsDraw();
@@ -67,7 +59,6 @@ public class ConnectFourTester {
         testNoDropsAfterGameOver();
         testResetClearsEverything();
 
-        // Players
         testParseValidInput();
         testParseCommands();
         testParseBadInput();
@@ -79,8 +70,6 @@ public class ConnectFourTester {
 
         System.out.println("\n" + passed + " passed, " + failed + " failed");
     }
-
-    // ---------- helpers ----------
 
     /** Records and prints one result. */
     private static void check(boolean condition, String testName) {
@@ -108,8 +97,8 @@ public class ConnectFourTester {
     }
 
     /** Plays a list of columns, alternating players. Returns the result of the last drop. */
-    private static ConnectFour.Result play(ConnectFour game, int... columns) {
-        ConnectFour.Result result = null;
+    private static int play(ConnectFour game, int... columns) {
+        int result = ConnectFour.INVALID;
         for (int col : columns) result = game.drop(col);
         return result;
     }
@@ -131,8 +120,6 @@ public class ConnectFourTester {
         }
         return b;
     }
-
-    // ---------- Board ----------
 
     private static void testDropLandsInBottomRow() {
         Board b = new Board();
@@ -168,7 +155,7 @@ public class ConnectFourTester {
         Board b = fullBoard();
         boolean almost;
         b.pop(6);
-        almost = !b.isFull();               // one cell missing → not full
+        almost = !b.isFull();
         b.push(6, A);
         check(almost && b.isFull(), "filledBoardIsFull");
     }
@@ -200,9 +187,8 @@ public class ConnectFourTester {
         b.push(0, A);
         b.push(0, N);
         b.push(3, A);
-        String[] lines = b.toString().split("\n");   // used to crash with different column heights
+        String[] lines = b.toString().split("\n");
 
-        // Layout: border, then (row, border) for each of the 6 rows, then the column numbers.
         String border = "+---+---+---+---+---+---+---+";
         String bottomRow = lines[1 + 2 * (Board.ROWS - 1)];
         String secondRow = lines[1 + 2 * (Board.ROWS - 2)];
@@ -224,15 +210,11 @@ public class ConnectFourTester {
         check(columns == Board.COLS && tokens == 1, "iteratorVisitsAllColumns");
     }
 
-    // ---------- Token ----------
-
     private static void testTokenNameAndToString() {
         Token a = new Token(A), n = new Token(N);
         check(a.getName().equals(A) && n.getName().equals(N)
                 && a.toString().equals("A") && n.toString().equals("N"), "tokenNameAndToString");
     }
-
-    // ---------- Win checking ----------
 
     private static void testHorizontalWin() {
         Board b = new Board();
@@ -247,7 +229,6 @@ public class ConnectFourTester {
     }
 
     private static void testDiagonalUpRightWin() {
-        // A at (0,0), (1,1), (2,2), (3,3) with N filler underneath
         Board b = new Board();
         b.push(0, A);
         b.push(1, N); b.push(1, A);
@@ -257,7 +238,6 @@ public class ConnectFourTester {
     }
 
     private static void testDiagonalUpLeftWin() {
-        // A at (0,6), (1,5), (2,4), (3,3)
         Board b = new Board();
         b.push(6, A);
         b.push(5, N); b.push(5, A);
@@ -268,10 +248,10 @@ public class ConnectFourTester {
 
     private static void testWinAtEdges() {
         Board right = new Board();
-        for (int col = 3; col < 7; col++) right.push(col, A);       // touches right edge
+        for (int col = 3; col < 7; col++) right.push(col, A);
         Board top = new Board();
         top.push(6, N); top.push(6, N);
-        for (int i = 0; i < 4; i++) top.push(6, A);                  // rows 2–5 of last column
+        for (int i = 0; i < 4; i++) top.push(6, A);
         check(ConnectFour.checkWin(right, 6) && ConnectFour.checkWin(top, 6), "winAtEdges");
     }
 
@@ -291,11 +271,9 @@ public class ConnectFourTester {
     private static void testWinFromMiddleOfLine() {
         Board b = new Board();
         b.push(0, A); b.push(1, A); b.push(3, A);
-        b.push(2, A);                         // fills the gap in A A _ A
+        b.push(2, A);
         check(ConnectFour.checkWin(b, 2), "winFromMiddleOfLine");
     }
-
-    // ---------- Undo / redo ----------
 
     private static void testUndoRestoresBoard() {
         ConnectFour g = newGame();
@@ -306,7 +284,7 @@ public class ConnectFourTester {
 
     private static void testUndoSwitchesTurnBack() {
         ConnectFour g = newGame();
-        play(g, 0);                           // Arie moved, now Nithya's turn
+        play(g, 0);
         g.undo();
         check(g.getCurrentPlayer().getTokenName().equals(A), "undoSwitchesTurnBack");
     }
@@ -318,38 +296,12 @@ public class ConnectFourTester {
 
     private static void testUndoAfterWinReopensGame() {
         ConnectFour g = newGame();
-        play(g, 0, 6, 1, 6, 2, 6, 3);         // Arie wins along the bottom
+        play(g, 0, 6, 1, 6, 2, 6, 3);
         boolean wasOver = g.gameOver();
         g.undo();
         check(wasOver && !g.gameOver() && g.getWinner() == null
                 && g.getCurrentPlayer().getTokenName().equals(A), "undoAfterWinReopensGame");
     }
-
-    private static void testRedoReplaysMove() {
-        ConnectFour g = newGame();
-        play(g, 2, 5);
-        g.undo();
-        boolean redone = g.redo();
-        check(redone && g.getBoard().getToken(0, 5) != null
-                && g.getBoard().getToken(0, 5).getName().equals(N)
-                && g.getCurrentPlayer().getTokenName().equals(A), "redoReplaysMove");
-    }
-
-    private static void testRedoWithNothingToRedo() {
-        ConnectFour g = newGame();
-        play(g, 1);
-        check(!g.redo() && moves(g) == 1, "redoWithNothingToRedo");
-    }
-
-    private static void testNewDropClearsRedo() {
-        ConnectFour g = newGame();
-        play(g, 1, 2);
-        g.undo();
-        g.drop(4);                            // a new move replaces the undone one
-        check(!g.redo(), "newDropClearsRedo");
-    }
-
-    // ---------- Game ----------
 
     private static void testPlayersAlternate() {
         ConnectFour g = newGame();
@@ -363,29 +315,29 @@ public class ConnectFourTester {
 
     private static void testInvalidDropKeepsTurn() {
         ConnectFour g = newGame();
-        ConnectFour.Result r = g.drop(9);
-        check(r == ConnectFour.Result.INVALID && g.getCurrentPlayer().getTokenName().equals(A)
+        int r = g.drop(9);
+        check(r == ConnectFour.INVALID && g.getCurrentPlayer().getTokenName().equals(A)
                 && moves(g) == 0, "invalidDropKeepsTurn");
     }
 
     private static void testFullBoardIsDraw() {
         ConnectFour g = newGame();
-        ConnectFour.Result r = play(g, DRAW_GAME);
-        check(r == ConnectFour.Result.DRAW && g.gameOver() && g.getWinner() == null,
+        int r = play(g, DRAW_GAME);
+        check(r == ConnectFour.DRAW && g.gameOver() && g.getWinner() == null,
                 "fullBoardIsDraw");
     }
 
     private static void testWinOnLastCellIsWinNotDraw() {
         ConnectFour g = newGame();
-        ConnectFour.Result r = play(g, LAST_CELL_WIN_GAME);
-        check(r == ConnectFour.Result.WIN && g.getBoard().isFull() && g.getWinner() != null, "winOnLastCellIsWinNotDraw");
+        int r = play(g, LAST_CELL_WIN_GAME);
+        check(r == ConnectFour.WIN && g.getBoard().isFull() && g.getWinner() != null, "winOnLastCellIsWinNotDraw");
     }
 
     private static void testNoDropsAfterGameOver() {
         ConnectFour g = newGame();
-        play(g, 0, 6, 0, 6, 0, 6, 0);         // Arie wins vertically
+        play(g, 0, 6, 0, 6, 0, 6, 0);
         int moves = moves(g);
-        check(g.drop(3) == ConnectFour.Result.INVALID && moves(g) == moves,
+        check(g.drop(3) == ConnectFour.INVALID && moves(g) == moves,
                 "noDropsAfterGameOver");
     }
 
@@ -393,12 +345,10 @@ public class ConnectFourTester {
         ConnectFour g = newGame();
         play(g, 0, 6, 0, 6, 0, 6, 0);
         g.reset();
-        check(!g.gameOver() && moves(g) == 0 && !g.undo() && !g.redo()
+        check(!g.gameOver() && moves(g) == 0 && !g.undo()
                         && g.getBoard().getHeight(0) == 0 && g.getCurrentPlayer().getTokenName().equals(A),
                 "resetClearsEverything");
     }
-
-    // ---------- Players ----------
 
     private static void testParseValidInput() {
         HumanPlayer h = new HumanPlayer("Test", A, null);
@@ -408,8 +358,7 @@ public class ConnectFourTester {
 
     private static void testParseCommands() {
         HumanPlayer h = new HumanPlayer("Test", A, null);
-        check(h.parseInput("u") == Player.UNDO && h.parseInput("R") == Player.REDO
-                && h.parseInput("q") == Player.QUIT, "parseCommands");
+        check(h.parseInput("u") == Player.UNDO && h.parseInput("Q") == Player.QUIT, "parseCommands");
     }
 
     private static void testParseBadInput() {
@@ -422,22 +371,22 @@ public class ConnectFourTester {
 
     private static void testComputerTakesWin() {
         Board b = new Board();
-        b.push(0, N); b.push(1, N); b.push(2, N);      // N N N _ → column 3 wins
+        b.push(0, N); b.push(1, N); b.push(2, N);
         ComputerPlayer cpu = new ComputerPlayer(N, A, new Random(42));
         check(cpu.chooseColumn(b) == 3, "computerTakesWin");
     }
 
     private static void testComputerBlocks() {
         Board b = new Board();
-        for (int i = 0; i < 3; i++) b.push(5, A);      // Arie threatens column 5
+        for (int i = 0; i < 3; i++) b.push(5, A);
         ComputerPlayer cpu = new ComputerPlayer(N, A, new Random(42));
         check(cpu.chooseColumn(b) == 5, "computerBlocks");
     }
 
     private static void testComputerPrefersWinOverBlock() {
         Board b = new Board();
-        for (int i = 0; i < 3; i++) b.push(0, A);      // Arie threatens column 0
-        for (int i = 0; i < 3; i++) b.push(6, N);      // Nithya can win in column 6
+        for (int i = 0; i < 3; i++) b.push(0, A);
+        for (int i = 0; i < 3; i++) b.push(6, N);
         ComputerPlayer cpu = new ComputerPlayer(N, A, new Random(42));
         check(cpu.chooseColumn(b) == 6, "computerPrefersWinOverBlock");
     }
@@ -445,7 +394,7 @@ public class ConnectFourTester {
     private static void testComputerNeverPicksFullColumn() {
         Board b = new Board();
         for (int col = 0; col < Board.COLS; col++) {
-            if (col == 4) continue;                     // leave only column 4 open
+            if (col == 4) continue;
             for (int row = 0; row < Board.ROWS; row++) b.push(col, (row % 2 == 0) ? A : N);
         }
         ComputerPlayer cpu = new ComputerPlayer(N, A, new Random(42));

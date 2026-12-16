@@ -3,12 +3,8 @@
  * Tokens are immutable: a token's name never changes after it is created.
  */
 public class Token {
-    private final String name; // "Arie" or "Nithya"
+    private final String name;
 
-    /**
-     * Creates a token with the given name.
-     * @param name the token's type ("Arie" or "Nithya")
-     */
     public Token(String name) {
         this.name = name;
     }

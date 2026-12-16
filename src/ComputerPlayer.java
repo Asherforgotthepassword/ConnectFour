@@ -1,6 +1,4 @@
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Random;
+import java.util.*;
 
 /**
  * Computer that plays against a HumanPlayer.
@@ -54,9 +52,17 @@ public class ComputerPlayer implements Player {
         return -1;
     }
 
+    /**
+     * Returns the player's display name.
+     * @return the name
+     */
     @Override
     public String getName() { return "Computer"; }
 
+    /**
+     * Returns the name of the token this player drops.
+     * @return the token name
+     */
     @Override
     public String getTokenName() { return tokenName; }
 }
