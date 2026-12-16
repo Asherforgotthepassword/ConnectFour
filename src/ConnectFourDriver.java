@@ -50,12 +50,54 @@ public class ConnectFourDriver {
 
     /**
      * Plays one round until someone wins, it's a draw, or a player quits.
+     * Against the computer, undo and redo also undo/redo the computer's move, so it's always the human's turn afterwards.
      * @param game the game to play
      * @return true if the round ended in a win or draw, false if a player quit
      */
     public static boolean playRound(ConnectFour game) {
-        //TODO
+        while (!game.gameOver()) {
+            System.out.println();
+            System.out.print(game.getBoard());
+
+            Player player = game.getCurrentPlayer();
+            int choice = player.chooseColumn(game.getBoard());
+
+            if (choice == Player.QUIT) {
+                System.out.println("Game ended.");
+                return false;
+            } else if (choice == Player.UNDO) {
+                if (!game.undo()) {
+                    System.out.println("Nothing to undo.");
+                } else {
+                    if (game.getCurrentPlayer() instanceof ComputerPlayer) game.undo();
+                    System.out.println("Move undone.");
+                }
+            } else if (choice == Player.REDO) {
+                if (!game.redo()) {
+                    System.out.println("Nothing to redo.");
+                } else {
+                    if (!game.gameOver() && game.getCurrentPlayer() instanceof ComputerPlayer) game.redo();
+                    System.out.println("Move redone.");
+                }
+            } else {
+                if (player instanceof ComputerPlayer) {
+                    System.out.println("Computer drops in column " + (choice + 1) + ".");
+                }
+                if (game.drop(choice) == ConnectFour.Result.INVALID) {
+                    System.out.println("You can't drop there. Try again.");
+                }
+            }
+        }
+
+        // Final board and a boxed result message
+        System.out.println();
+        System.out.print(game.getBoard());
+        Player w = game.getWinner();
+        String message = (w != null) ? w.getName() + " (" + w.getTokenName() + ") wins!" : "It's a draw!";
+        String stars = "*".repeat(message.length() + 8);
+        System.out.println(stars + "\n*** " + message + " ***\n" + stars);
         return true;
+
     }
 
 
