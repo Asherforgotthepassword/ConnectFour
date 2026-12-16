@@ -1,10 +1,17 @@
 /**
  * Simulates a ConnectFour token that is either an "Arie" or "Nithya" token.
+ * Tokens are immutable: a token's name never changes after it is created.
  */
 public class Token {
     private final String name; // "Arie" or "Nithya"
 
-    public Token(String name) { this.name = name; }
+    /**
+     * Creates a token with the given name.
+     * @param name the token's type ("Arie" or "Nithya")
+     */
+    public Token(String name) {
+        this.name = name;
+    }
 
     /**
      * Returns the name of the token.
@@ -13,9 +20,11 @@ public class Token {
     public String getName() { return name; }
 
     /**
-     * Returns a String representation of the token.
-     * @return a string representation of the token
+     * Returns the symbol shown on the board: the first letter of the name, e.g. "A" or "N".
+     * @return a one-letter representation of the token
      */
     @Override
-    public String toString() { return ""; } // needs to return ASCII art
+    public String toString() {
+        return (name == null || name.isEmpty()) ? "?" : name.substring(0, 1).toUpperCase();
+    }
 }

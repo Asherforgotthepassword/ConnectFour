@@ -18,19 +18,17 @@ public class ConnectFourDriver {
 
         while (true) {
             //Menu
-            System.out.println("\n1. Two players\n2. Play against the computer\n0. Quit");
+            System.out.println("\n1. Two players\n2. Play against the computer\n3. Quit");
             System.out.print("Choose: ");
-            String option = sc.hasNextLine() ? sc.nextLine().trim() : "0"; //makes them quit if they don't type anything
+            String option = sc.hasNextLine() ? sc.nextLine().trim() : "3"; //makes them quit if they don't type anything
 
             ConnectFour game;
             //have to update HumanPlayer and PLayer Interfaces
             if (option.equals("1")) {
-                game = new ConnectFour(new HumanPlayer("Player 1", "Arie", sc),
-                        new HumanPlayer("Player 2", "Nithya", sc));
+                game = new ConnectFour(new HumanPlayer("Player 1", "Arie", sc), new HumanPlayer("Player 2", "Nithya", sc));
             } else if (option.equals("2")) {
-                game = new ConnectFour(new HumanPlayer("You", "Arie", sc),
-                        new ComputerPlayer("Nithya", "Arie", new Random()));
-            } else if (option.equals("0")) {
+                game = new ConnectFour(new HumanPlayer("You", "Arie", sc), new ComputerPlayer("Nithya", "Arie", new Random()));
+            } else if (option.equals("3")) {
                 break;
             } else {
                 System.out.println("Invalid choice.");

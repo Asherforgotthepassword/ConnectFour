@@ -3,6 +3,7 @@
  * ConnectFour only talks to this interface, so human and computer players are interchangeable.
  */
 public interface Player {
+    //special values
     /** Returned by chooseColumn to take back the last move. */
     int UNDO = -1;
     /** Returned by chooseColumn to replay the last undone move. */

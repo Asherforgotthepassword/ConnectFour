@@ -1,28 +1,57 @@
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Stack;
 
 /**
- * Simulates a ConnectFour board, allowing tokens to be inserted and removed from the top and checking for status of columns.
+ * Simulates a ConnectFour board, allowing tokens to be inserted and removed from the top
+ * and checking for status of columns.
+ * The board is an ArrayList of 7 Stacks, one per column. Index 0 of each stack is the
+ * bottom row, and the top of the stack is the highest token in that column.
  */
-public class Board {
+public class Board implements Iterable<Stack<Token>> {
+    public static final int ROWS = 6;
     public static final int COLS = 7;
+
     private List<Stack<Token>> board;
 
+    /** Creates an empty board. */
     public Board() { clear(); }
 
     /**
-     * Returns {@code true} if the board is completely filled.
-     * @return {@code true} if the board is completely filled, {@code false} otherwise
+     * Returns true if nothing can be dropped in the column: it is full or doesn't exist.
+     * @param col the column being checked
+     * @return true if the column is full or invalid, {@code false} otherwise
+     */
+    public boolean isColumnFull(int col) {
+        return col < 0 || col >= COLS || board.get(col).size() >= ROWS;
+    }
+
+    /**
+     * Returns true if the board is completely filled.
+     * @return true if every column is full, {@code false} otherwise
      */
     public boolean isFull() {
-        for (int i = 0; i < board.size(); i++) { if (!isColumnFull(i)) return false; }
+        for (int i = 0; i < COLS; i++) {
+            if (!isColumnFull(i)) return false;
+        }
         return true;
+    }
+
+    /**
+     * Returns how many tokens are in a column. This is also the row the next token lands in.
+     * @param col the column being checked
+     * @return the number of tokens, or 0 for an invalid column
+     */
+    public int getHeight(int col) {
+        return (col < 0 || col >= COLS) ? 0 : board.get(col).size();
     }
 
     /**
      * Adds token of specified name to top of specified column.
      * @param col the column where the token is going to be placed
      * @param name the name of the token ("Arie" or "Nithya")
-     * @return {@code true} if push was successful, {@code false} otherwise
+     * @return true if push was successful, false if the column is invalid or full
      */
     public boolean push(int col, String name) {
         if (isColumnFull(col)) return false;
@@ -33,78 +62,53 @@ public class Board {
     /**
      * Removes topmost token from specified column.
      * @param col the column where the token is going to be removed
-     * @return removed token if pop was successful, {@code null} otherwise
+     * @return removed token if pop was successful, null if the column is invalid or empty
      */
-    public Token pop(int col){
-        if (!board.get(col).isEmpty()) {
-            return board.get(col).pop();
-        }
-        return null;
+    public Token pop(int col) {
+        return (getHeight(col) == 0) ? null : board.get(col).pop();
     }
 
     /**
      * Returns Token from the specified row and column.
-     * @param row the row of target token
+     * @param row the row of target token (0 = bottom)
      * @param col the column of target token
-     * @return the token at the specified row and column
+     * @return the token, or null if the cell is empty or off the board
      */
-    public Token getToken(int row, int col){ return board.get(col).elementAt(row); }
+    public Token getToken(int row, int col) {
+        return (row < 0 || row >= getHeight(col)) ? null : board.get(col).elementAt(row);
+    }
 
-    /**
-     * Returns {@code true} if the specified column is full.
-     * @param col the column being checked
-     * @return {@code true} if the specified column is full, {@code false} otherwise
-     */
-    public boolean isColumnFull(int col) { return board.get(col).size() == 6; }
-
-    /**
-     * Initializes or clears the board.
-     */
-    public void clear(){
+    /** Initializes or clears the board. */
+    public final void clear() {
         board = new ArrayList<>();
-        for (int i = 0; i < 7; i++) { board.add(new Stack<Token>()); }
+        for (int i = 0; i < COLS; i++) { board.add(new Stack<Token>()); }
     }
 
     /**
-     * Returns a string representation of the board in its current state.
-     * @return a string representation of the board
+     * Returns an iterator over the columns, left to right.
+     * @return an iterator of column stacks
      */
     @Override
-    public String toString(){
-        StringBuilder result = new StringBuilder();
+    public Iterator<Stack<Token>> iterator() { return board.iterator(); }
 
-        for (int i = 0; i < board.getFirst().size(); i++) {
-            for (Stack<Token> tokens : board) { result.append(tokens.elementAt(i)).append(" "); }
-            result.append("\n");
+    /**
+     * Returns ASCII art of the board in its current state
+     * @return ASCII art of the board
+     */
+    @Override
+    public String toString() {
+        String border = "+" + "---+".repeat(COLS) + "\n";
+        StringBuilder result = new StringBuilder(border);
+
+        for (int row = ROWS - 1; row >= 0; row--) {
+            result.append("|");
+            for (int col = 0; col < COLS; col++) {
+                Token t = getToken(row, col);
+                result.append(" ").append(t == null ? " " : t.toString()).append(" |");
+            }
+            result.append("\n").append(border);
         }
-        /**
-         *   ___  ___  _  _ _  _ ___ ___ _____   ___ ___  _   _ ___
-         *  / __|/ _ \| \| | \| | __/ __|_   _| | __/ _ \| | | | _ \
-         * | (__| (_) | .` | .` | _| (__  | |   | _| (_) | |_| |   /
-         *  \___|\___/|_|\_|_|\_|___\___| |_|   |_| \___/ \___/|_|_\
-         *
-         * Drop tokens into columns 1-7. First to get four in a row wins!
-         * Arie = A, Nithya = N
-         *
-         * +---+---+---+---+---+---+---+
-         * |   |   |   |   |   |   |   |
-         * +---+---+---+---+---+---+---+
-         * |   |   |   |   |   |   |   |
-         * +---+---+---+---+---+---+---+
-         * | A |   |   |   |   |   |   |
-         * +---+---+---+---+---+---+---+
-         * | A | N |   |   |   |   |   |
-         * +---+---+---+---+---+---+---+
-         * | A | N |   |   |   |   |   |
-         * +---+---+---+---+---+---+---+
-         * | A | N |   |   |   |   |   |
-         * +---+---+---+---+---+---+---+
-         *   1   2   3   4   5   6   7
-         * *****************************
-         * *** Player 1 (Arie) wins! ***
-         * *****************************
-         */
-
-        return result.toString();
+        for (int col = 1; col <= COLS; col++) { result.append("  ").append(col).append(" "); }
+        return result.append("\n").toString();
     }
 }
