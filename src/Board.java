@@ -4,11 +4,10 @@ import java.util.*;
  * Simulates a ConnectFour board, allowing tokens to be inserted and removed from the top and checking for status of columns.
  */
 public class Board {
+    public static final int COLS = 7;
     private List<Stack<Token>> board;
 
     public Board() { clear(); }
-
-
 
     /**
      * Returns {@code true} if the board is completely filled.

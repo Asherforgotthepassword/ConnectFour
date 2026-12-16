@@ -30,5 +30,7 @@ public class ConnectFour {
         redoStack = new Stack<>();
     }
 
-
+    public static boolean checkWin(Board board, int col) {
+        return false;
+    }
 }

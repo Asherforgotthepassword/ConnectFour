@@ -1,25 +1,62 @@
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+
+/**
+ * Computer that plays against a HumanPlayer.
+ */
 public class ComputerPlayer implements Player {
-    public ComputerPlayer(){
-        //
-    }
-    public int chooseColumn(Board board){
-        return -1;
+    private final String tokenName;
+    private final String opponentTokenName;
+    private final Random random;
+
+    public ComputerPlayer(String tokenName, String opponentTokenName, Random random) {
+        this.tokenName = tokenName;
+        this.opponentTokenName = opponentTokenName;
+        this.random = random;
     }
 
-    public int findWinningColumn(Board board, Token t){
-        return -1;
+    /**
+     * Picks a column using the win → block → random strategy. Leaves the board unchanged.
+     * @param board the current board
+     * @return a column 0–6 that isn't full, or -1 if the board is full
+     */
+    @Override
+    public int chooseColumn(Board board) {
+        int win = findWinningColumn(board, tokenName);
+        if (win != -1) return win;
+
+        int block = findWinningColumn(board, opponentTokenName);
+        if (block != -1) return block;
+
+        List<Integer> open = new ArrayList<>();
+        for (int col = 0; col < Board.COLS; col++) {
+            if (!board.isColumnFull(col)) open.add(col);
+        }
+        return open.isEmpty() ? -1 : open.get(random.nextInt(open.size()));
     }
 
-    public int randomValidColumn(Board board){
+    /**
+     * Finds a column where dropping the named token wins immediately.
+     * Tries each column: push, check for a win, then pop so the board is unchanged.
+     * @param board the board
+     * @param name the token name to test
+     * @return the leftmost winning column, or -1 if there is none
+     */
+    public int findWinningColumn(Board board, String name) {
+        for (int col = 0; col < Board.COLS; col++) {
+            if (board.push(col, name)) {
+                boolean wins = ConnectFour.checkWin(board, col);
+                board.pop(col);
+                if (wins) return col;
+            }
+        }
         return -1;
-    }
-
-    public Token getToken(){
-        return null;
     }
 
     @Override
-    public void playTurn() {
+    public String getName() { return "Computer"; }
 
-    }
+    @Override
+    public String getTokenName() { return tokenName; }
 }

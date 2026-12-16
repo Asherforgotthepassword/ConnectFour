@@ -11,12 +11,6 @@ public class HumanPlayer implements Player {
     private final String tokenName;
     private final Scanner scanner;
 
-    /**
-     * Creates a human player.
-     * @param name the player's display name
-     * @param tokenName the token this player drops ("Arie" or "Nithya")
-     * @param scanner the shared console Scanner (the driver creates only one)
-     */
     public HumanPlayer(String name, String tokenName, Scanner scanner) {
         this.name = name;
         this.tokenName = tokenName;
